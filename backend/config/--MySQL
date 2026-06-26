@@ -1,0 +1,21 @@
+-- 1. Création de la base de données
+CREATE DATABASE IF NOT EXISTS expenses CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE expenses;
+
+-- 2. Création de la table 'utilisateur'
+CREATE TABLE IF NOT EXISTS utilisateur (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(100) NOT NULL UNIQUE,
+    mdp VARCHAR(255) NOT NULL
+) ENGINE=InnoDB;
+
+-- 3. Création de la table 'depenses'
+CREATE TABLE IF NOT EXISTS depenses (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    Description VARCHAR(255) NOT NULL,
+    Categorie VARCHAR(100) NOT NULL,
+    Montant DECIMAL(10, 2) NOT NULL,
+    DateDepense DATE NOT NULL,
+    user_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES utilisateur(id) ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB;
