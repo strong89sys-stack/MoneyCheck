@@ -19,7 +19,7 @@
     $stmt = $conn->prepare("SELECT sum(Montant)
         FROM depenses as d, categorie as c
         WHERE d.cat_id = c.id
-        AND c.typCat_id = 3
+        AND c.typCat_id = 2
     ");
     if($stmt->execute()){
         $total_income = $stmt->fetch(PDO::FETCH_ASSOC);

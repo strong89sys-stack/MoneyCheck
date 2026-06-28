@@ -5,6 +5,7 @@ CREATE DATABASE IF NOT EXISTS expenses
 
 USE expenses;
 
+DROP TABLE IF EXISTS transaction;
 DROP TABLE IF EXISTS depenses;
 DROP TABLE IF EXISTS utilisateur;
 DROP TABLE IF EXISTS categorie;
@@ -31,8 +32,8 @@ CREATE TABLE IF NOT EXISTS categorie(
     FOREIGN KEY (typCat_id) REFERENCES type_categorie(id) ON DELETE CASCADE
 )ENGINE=INNODB;
 
--- Table depenses
-CREATE TABLE IF NOT EXISTS depenses (
+-- Table transaction
+CREATE TABLE IF NOT EXISTS transaction (
     id INT PRIMARY KEY AUTO_INCREMENT,
     Description VARCHAR(255) NOT NULL,
     Montant DECIMAL(10,2) NOT NULL,
@@ -52,6 +53,7 @@ INSERT INTO type_categorie (lib_typCat) VALUES
 INSERT INTO categorie (libelle, typCat_id) VALUES
 ('Nourriture', 1),
 ('Transport', 1),
+('Abonnement', 1),
 ('Dettes', 1),
 ('Salaire', 2),
 ('Investissements', 2),
@@ -60,8 +62,9 @@ INSERT INTO categorie (libelle, typCat_id) VALUES
 INSERT INTO utilisateur (username, nom, prenom, mdp) VALUES
 ("Strong", "Kabore", "Adelazize", "123");
 
-INSERT INTO depenses (Description, Montant, DateDepense, user_id, cat_id) VALUES
+INSERT INTO transaction (Description, Montant, DateDepense, user_id, cat_id) VALUES
 ("Garba", 4000, "2026-06-27", 1, 1),
 ("Tchep", 3000, "2026-06-28", 1, 1),
 ("KFC", 6000, "2026-06-28", 1, 1),
-("Papa", 6000, "2026-06-23", 1, 6);
+("Papa", 11000, "2026-06-22", 1, 5),
+("NetFlix", 3000, "2026-06-23", 1, 3);

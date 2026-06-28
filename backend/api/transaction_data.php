@@ -11,6 +11,7 @@
         FROM depenses as d, categorie as c, type_categorie as t
         WHERE d.cat_id = c.id
         AND c.typCat_id = t.id
+        LIMIT 4
     ");
     $stmt->execute();
 
