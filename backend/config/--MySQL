@@ -13,6 +13,8 @@ DROP TABLE IF EXISTS type_categorie;
 CREATE TABLE IF NOT EXISTS utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
+    nom VARCHAR(100) NOT NULL,
+    prenom VARCHAR(100) NOT NULL,
     mdp VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
@@ -45,17 +47,21 @@ CREATE TABLE IF NOT EXISTS depenses (
 -- INSERT
 INSERT INTO type_categorie (lib_typCat) VALUES
 ('Dépenses'),
-('Investissements'),
-('Dettes');
+('Revenus');
 
 INSERT INTO categorie (libelle, typCat_id) VALUES
 ('Nourriture', 1),
-('Transport', 1);
+('Transport', 1),
+('Dettes', 1),
+('Salaire', 2),
+('Investissements', 2),
+('Marasse', 2);
 
-INSERT INTO utilisateur (username, mdp) VALUES
-("Strong", "123");
+INSERT INTO utilisateur (username, nom, prenom, mdp) VALUES
+("Strong", "Kabore", "Adelazize", "123");
 
 INSERT INTO depenses (Description, Montant, DateDepense, user_id, cat_id) VALUES
 ("Garba", 4000, "2026-06-27", 1, 1),
 ("Tchep", 3000, "2026-06-28", 1, 1),
-("KFC", 6000, "2026-06-28", 1, 1);
+("KFC", 6000, "2026-06-28", 1, 1),
+("Papa", 6000, "2026-06-23", 1, 6);
