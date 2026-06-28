@@ -1,21 +1,49 @@
--- 1. Création de la base de données
-CREATE DATABASE IF NOT EXISTS expenses CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+-- Création de la base
+CREATE DATABASE IF NOT EXISTS expenses
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_general_ci;
+
 USE expenses;
 
--- 2. Création de la table 'utilisateur'
+DROP TABLE IF EXISTS depenses;
+DROP TABLE IF EXISTS utilisateur;
+DROP TABLE IF EXISTS categorie;
+-- Table utilisateur
 CREATE TABLE IF NOT EXISTS utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(100) NOT NULL UNIQUE,
     mdp VARCHAR(255) NOT NULL
 ) ENGINE=InnoDB;
 
--- 3. Création de la table 'depenses'
+-- Table categorie
+CREATE TABLE IF NOT EXISTS categorie(
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    libelle VARCHAR(100) NOT NULL UNIQUE
+)ENGINE=INNODB;
+
+-- Table depenses
 CREATE TABLE IF NOT EXISTS depenses (
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id INT PRIMARY KEY AUTO_INCREMENT,
     Description VARCHAR(255) NOT NULL,
-    Categorie VARCHAR(100) NOT NULL,
-    Montant DECIMAL(10, 2) NOT NULL,
+    Montant DECIMAL(10,2) NOT NULL,
     DateDepense DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     user_id INT NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES utilisateur(id) ON DELETE CASCADE ON UPDATE CASCADE
+    cat_id INT NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES utilisateur(id) ON DELETE CASCADE,
+    FOREIGN KEY (cat_id) REFERENCES categorie(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+---------- INSERT -----------
+
+INSERT INTO categorie (libelle) VALUES
+('Nourriture'),
+('Transport');
+
+INSERT INTO utilisateur (username, mdp) VALUES
+("Strong", "123");
+
+INSERT INTO depenses (Description, Montant, DateDepense, user_id, cat_id) VALUES
+("Garba", 4000, "2026-06-27", 1, 1),
+("Tchep", 3000, "2026-06-28", 1, 1),
+("KFC", 6000, "2026-06-28", 1, 1);

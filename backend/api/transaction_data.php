@@ -1,0 +1,19 @@
+<?php
+    require __DIR__ . '/../config/config.php';
+
+    // Autorise ton projet Vue (ex: localhost:5173) à interroger le PHP
+    header("Access-Control-Allow-Origin: *");
+    header("Access-Control-Allow-Headers: *");
+    header("Content-Type: application/json; charset=UTF-8");
+
+    // -------------------------------------- //
+    $stmt = $conn->prepare("SELECT Description, Montant, DateDepense, libelle
+        FROM depenses as d, categorie as c
+        WHERE d.cat_id = c.id
+    ");
+    $stmt->execute();
+
+    $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    echo json_encode($res);
+?>
