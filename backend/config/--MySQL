@@ -8,6 +8,7 @@ USE expenses;
 DROP TABLE IF EXISTS depenses;
 DROP TABLE IF EXISTS utilisateur;
 DROP TABLE IF EXISTS categorie;
+DROP TABLE IF EXISTS type_categorie;
 -- Table utilisateur
 CREATE TABLE IF NOT EXISTS utilisateur (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -16,9 +17,16 @@ CREATE TABLE IF NOT EXISTS utilisateur (
 ) ENGINE=InnoDB;
 
 -- Table categorie
+CREATE TABLE type_categorie (
+	id INT PRIMARY KEY AUTO_INCREMENT,
+    lib_typCat VARCHAR(100) NOT NULL UNIQUE
+)ENGINE=INNODB;
+
 CREATE TABLE IF NOT EXISTS categorie(
 	id INT PRIMARY KEY AUTO_INCREMENT,
-    libelle VARCHAR(100) NOT NULL UNIQUE
+    libelle VARCHAR(100) NOT NULL UNIQUE,
+    typCat_id INT NOT NULL,
+    FOREIGN KEY (typCat_id) REFERENCES type_categorie(id) ON DELETE CASCADE
 )ENGINE=INNODB;
 
 -- Table depenses
@@ -34,11 +42,15 @@ CREATE TABLE IF NOT EXISTS depenses (
     FOREIGN KEY (cat_id) REFERENCES categorie(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
----------- INSERT -----------
+-- INSERT
+INSERT INTO type_categorie (lib_typCat) VALUES
+('Dépenses'),
+('Investissements'),
+('Dettes');
 
-INSERT INTO categorie (libelle) VALUES
-('Nourriture'),
-('Transport');
+INSERT INTO categorie (libelle, typCat_id) VALUES
+('Nourriture', 1),
+('Transport', 1);
 
 INSERT INTO utilisateur (username, mdp) VALUES
 ("Strong", "123");

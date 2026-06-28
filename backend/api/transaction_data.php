@@ -7,9 +7,10 @@
     header("Content-Type: application/json; charset=UTF-8");
 
     // -------------------------------------- //
-    $stmt = $conn->prepare("SELECT Description, Montant, DateDepense, libelle
-        FROM depenses as d, categorie as c
+    $stmt = $conn->prepare("SELECT Description, Montant, DateDepense, libelle, lib_typCat
+        FROM depenses as d, categorie as c, type_categorie as t
         WHERE d.cat_id = c.id
+        AND c.typCat_id = t.id
     ");
     $stmt->execute();
 
