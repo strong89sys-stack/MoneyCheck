@@ -8,14 +8,15 @@
 
     // -------------------------------------- //
     $stmt = $conn->prepare("SELECT Description, Montant, DateDepense, libelle, lib_typCat
-        FROM depenses as d, categorie as c, type_categorie as t
+        FROM transaction as d, categorie as c, type_categorie as t
         WHERE d.cat_id = c.id
         AND c.typCat_id = t.id
+        ORDER BY DateDepense DESC
         LIMIT 4
     ");
-    $stmt->execute();
-
-    $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if ($stmt->execute()){
+        $res = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
 
     echo json_encode($res);
 ?>

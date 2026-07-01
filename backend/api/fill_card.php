@@ -8,7 +8,7 @@
     // Tes données (plus tard, ça viendra d'une base de données SQL)
     $total_expenses = null;
     $stmt = $conn->prepare("SELECT sum(Montant)
-        FROM depenses as d, categorie as c
+        FROM transaction as d, categorie as c
         WHERE d.cat_id = c.id
         AND c.typCat_id = 1
     ");
@@ -17,7 +17,7 @@
     }
 
     $stmt = $conn->prepare("SELECT sum(Montant)
-        FROM depenses as d, categorie as c
+        FROM transaction as d, categorie as c
         WHERE d.cat_id = c.id
         AND c.typCat_id = 2
     ");
